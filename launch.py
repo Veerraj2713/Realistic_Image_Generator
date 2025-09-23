@@ -149,4 +149,19 @@ config.default_base_model_name, config.checkpoint_downloads = download_models(
 config.update_files()
 init_cache(config.model_filenames, config.paths_checkpoints, config.lora_filenames, config.paths_loras)
 
-from webui import *
+if __name__ == "__main__":
+    # Prefer new FastAPI server if requested; fallback to Gradio UI otherwise
+    use_api = os.environ.get("FOOOCUS_USE_API", "1")
+    if use_api == "1":
+        try:
+            import uvicorn
+            # Delay heavy imports and app construction to server_app
+            from server_app import app
+            port = int(os.environ.get("GRADIO_SERVER_PORT", os.environ.get("PORT", "7865")))
+            uvicorn.run(app, host="0.0.0.0", port=port)
+        except Exception as e:
+            print("Failed to start API server:", e)
+            print("Falling back to Gradio UI...")
+            from webui import *
+    else:
+        from webui import *

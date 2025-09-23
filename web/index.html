@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fooocus — Gen Z</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Fooocus <span class="tag">Gen Z</span></div>
+    <div class="status" id="status">Ready</div>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <div class="card">
+        <label class="label">Prompt</label>
+        <textarea id="prompt" placeholder="a cinematic portrait of a cyberpunk fox, neon, ultrarealistic, 4k"></textarea>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <label class="label">Negative</label>
+          <input id="negative" placeholder="blurry, lowres, deformed" />
+        </div>
+        <div class="card">
+          <label class="label">Aspect</label>
+          <select id="aspect">
+            <option>1024×1024</option>
+            <option>1152×896</option>
+            <option>896×1152</option>
+            <option>1344×768</option>
+            <option>768×1344</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid three">
+        <div class="card">
+          <label class="label">Performance</label>
+          <select id="performance">
+            <option>Speed</option>
+            <option>Quality</option>
+            <option>Extreme Speed</option>
+            <option>Lightning</option>
+            <option>Hyper-SD</option>
+          </select>
+        </div>
+        <div class="card">
+          <label class="label">Sampler</label>
+          <select id="sampler">
+            <option>euler</option>
+            <option>euler_ancestral</option>
+            <option>dpmpp_sde_gpu</option>
+          </select>
+        </div>
+        <div class="card">
+          <label class="label">Images</label>
+          <input type="number" id="count" min="1" max="8" value="1" />
+        </div>
+      </div>
+      <button id="generate" class="cta">Generate</button>
+    </section>
+
+    <section class="right">
+      <div id="gallery" class="gallery"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Made with ⚡ by Fooocus</footer>
+
+  <script src="/app.js"></script>
+  <script>
+    // basic defaults
+    document.getElementById('prompt').value = 'a cinematic portrait of a cyberpunk fox, neon, ultrarealistic, 4k';
+  </script>
+</body>
+</html>
+
+
