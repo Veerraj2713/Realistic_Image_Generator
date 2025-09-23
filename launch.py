@@ -158,6 +158,8 @@ if __name__ == "__main__":
             # Delay heavy imports and app construction to server_app
             from server_app import app
             port = int(os.environ.get("GRADIO_SERVER_PORT", os.environ.get("PORT", "7865")))
+            print(f"[Fooocus] Web UI available at: http://127.0.0.1:{port}/")
+            print(f"[Fooocus] Alt (LAN): http://localhost:{port}/")
             uvicorn.run(app, host="0.0.0.0", port=port)
         except Exception as e:
             print("Failed to start API server:", e)
